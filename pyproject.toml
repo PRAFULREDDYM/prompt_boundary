@@ -1,0 +1,33 @@
+[project]
+name = "prompt-boundary"
+version = "0.1.0"
+description = "Static analysis tool for mapping prompt dependency graphs"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Antigravity", email = "antigravity@example.com" }
+]
+dependencies = [
+    "click>=8.0",
+    "networkx>=3.0",
+    "rich>=13.0",
+    "jinja2>=3.0",
+]
+
+[project.optional-dependencies]
+langchain = ["langchain>=0.1"]
+llamaindex = ["llama-index>=0.9"]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "black",
+    "isort",
+    "mypy",
+]
+
+[project.scripts]
+pb = "prompt_boundary.cli:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
